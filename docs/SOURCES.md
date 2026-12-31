@@ -22,6 +22,14 @@
 2. **许可红线**：Read Frog 为 GPL-3.0（可购商业授权），AnkiAIUtils 为 AGPL-3.0；闭源商业化需自研等价机制。其余为 MIT / Apache-2.0。
 3. **只借机制、不引依赖**：STORM、PDF2Audio、AnkiAIUtils 维护已停滞或低频，避免进入生产依赖链。
 
+## 补充样本（2026-12-31 新增，非原图 10 项）
+
+| 仓库 | Star | Fork | Open Issues | 主语言 | 许可 | 最后推送 | 创建日期 | 维护判断 |
+|---|---:|---:|---:|---|---|---|---|---|
+| [`Liangjiu224/ShuQian-Study`](https://github.com/Liangjiu224/ShuQian-Study) | 13 | 1 | 1 | TypeScript | MIT | 2026-12-25 | 2026-12-13 | 单人活跃、12 天 6 版；累计下载 271 次（v3.3.5：Win 14 + APK 31）；**参考实现，不作依赖** |
+
+> 详见 [`补充研究-ShuQian-Study个案.md`](补充研究-ShuQian-Study个案.md)。
+
 ## 一手资料入口
 
 - 完整 8 维度分析见根目录 [`AI学习智能体-开源项目深度研究报告.html`](../AI学习智能体-开源项目深度研究报告.html)
