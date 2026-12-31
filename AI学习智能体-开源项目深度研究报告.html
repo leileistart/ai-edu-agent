@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 时代教育学习智能体 · GitHub 十大开源学习项目深度研究</title>
+<style>
+:root{
+  --bg:#F6F4EE; --bg-2:#FDFCF8; --ink:#1C2B26; --ink-2:#4A5A53; --ink-3:#79877F;
+  --brand:#17443A; --brand-soft:#E6EFEA; --accent:#B87A2E; --accent-soft:#F7ECD9;
+  --line:#DEDCD3; --line-2:#C9C7BC; --card:#FFFFFF; --warn:#9A3D32; --warn-soft:#FAEAE6;
+  --good:#266B53; --good-soft:#E5F2EB; --shadow:0 1px 2px rgba(28,43,38,.05),0 8px 28px rgba(28,43,38,.05);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#121A17; --bg-2:#18221E; --ink:#EAF0EC; --ink-2:#B6C5BD; --ink-3:#86988F;
+  --brand:#8FD1B5; --brand-soft:#1E332B; --accent:#E5B46D; --accent-soft:#332A1D;
+  --line:#2A3832; --line-2:#3B4D45; --card:#1B2621; --warn:#F09B8C; --warn-soft:#36221F;
+  --good:#95D9B8; --good-soft:#1D352A; --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 28px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+a:hover{border-bottom-color:var(--brand)}
+button,input{font-family:inherit}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1560px;margin:0 auto}
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--bg-2);padding:26px 18px 30px 24px;overflow-y:auto}
+.side .mark{font-family:var(--serif);font-size:13px;letter-spacing:.18em;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.side .group{font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin:18px 0 8px;text-transform:uppercase}
+.side nav a{display:flex;gap:9px;align-items:baseline;padding:5px 8px;border:0;border-radius:6px;color:var(--ink-2);font-size:13px;line-height:1.4}
+.side nav a:hover{background:var(--brand-soft);color:var(--ink)}
+.side nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.side nav a .num{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:20px}
+.side .foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+/* Main */
+.main{min-width:0;padding:0 clamp(22px,4vw,64px) 90px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:40px}
+.topbar .crumb{font-size:12px;letter-spacing:.1em;color:var(--ink-3)}
+.topbar .tools{display:flex;gap:10px;align-items:center}
+.search{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 11px;font-size:13px;color:var(--ink);width:230px;outline:none}
+.search:focus{border-color:var(--brand)}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 12px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+/* Hero */
+.hero{padding:18px 0 46px;border-bottom:1px solid var(--line-2);margin-bottom:42px}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:600}
+.kicker:before{content:"";width:26px;height:1px;background:var(--accent)}
+h1{font-family:var(--serif);font-size:clamp(34px,4.4vw,58px);line-height:1.2;margin:16px 0 12px;letter-spacing:-.01em;font-weight:700}
+.hero .sub{font-size:17px;color:var(--ink-2);max-width:780px;margin:0 0 22px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--ink-2)}
+.pill b{color:var(--ink);font-weight:600}
+.callout{background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:16px 20px;margin:26px 0 0;font-size:13.5px;color:var(--ink-2)}
+.callout strong{color:var(--ink)}
+/* Section head */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.sec-head .idx{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.1em}
+.sec-head h2{font-family:var(--serif);font-size:27px;margin:0;letter-spacing:.01em}
+.sec-head .en{font-size:12px;color:var(--ink-3);letter-spacing:.12em;margin-left:auto;text-transform:uppercase}
+/* Overview table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg-2);font-weight:600;color:var(--ink-2);font-size:12px;white-space:nowrap;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--brand-soft) 45%,transparent)}
+td .repo{font-family:var(--mono);font-size:11px;color:var(--ink-3);display:block;margin-top:2px}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.tag.hot{background:var(--good-soft);color:var(--good)}
+.tag.mid{background:var(--accent-soft);color:var(--accent)}
+.tag.cold{background:var(--warn-soft);color:var(--warn)}
+.delta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.delta.up{color:var(--good)}
+/* Star chart */
+.chart{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;box-shadow:var(--shadow)}
+.chart h3{margin:0 0 4px;font-size:15px;font-family:var(--serif)}
+.chart .hint{font-size:12px;color:var(--ink-3);margin:0 0 18px}
+.bar-row{display:grid;grid-template-columns:180px 1fr 66px;gap:12px;align-items:center;margin:7px 0;font-size:12.5px}
+.bar-row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.bar-track{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--brand);border-radius:99px}
+.bar-row:nth-child(even) .bar-fill{background:var(--accent)}
+.bar-row .val{text-align:right;font-family:var(--mono);color:var(--ink-2)}
+/* Project dossier */
+.dossier{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 30px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:74px}
+.dossier.hidden{display:none}
+.d-head{padding:24px 28px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg-2),var(--card))}
+.d-head .top{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.d-head .no{font-family:var(--serif);font-size:14px;color:var(--accent);min-width:34px}
+.d-head h3{font-family:var(--serif);font-size:27px;margin:0;line-height:1.25}
+.d-head .repo-link{font-family:var(--mono);font-size:12px;color:var(--ink-3);border:0}
+.d-head .tagline{margin:8px 0 14px 48px;color:var(--ink-2);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-left:48px}
+.badge{font-size:11.5px;padding:3px 9px;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.badge b{color:var(--ink)}
+.d-body{padding:24px 28px 28px}
+.field{margin-bottom:22px}
+.field h4{font-size:13px;letter-spacing:.06em;color:var(--brand);margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.field h4:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.field p{margin:0 0 8px;color:var(--ink-2)}
+ul.clean{margin:0;padding-left:19px;color:var(--ink-2)}
+ul.clean li{margin:4px 0}
+ul.clean li strong{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg-2)}
+.box h5{margin:0 0 8px;font-size:12.5px;letter-spacing:.05em;color:var(--ink)}
+.box.pro{border-left:3px solid var(--good)}
+.box.con{border-left:3px solid var(--warn)}
+.insight{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:8px;padding:16px 18px}
+.insight h4{color:var(--accent)}
+.insight ul li strong{color:var(--ink)}
+.metrics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.metric{font-size:11.5px;font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 9px;color:var(--ink-2)}
+.reuse{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reuse-card{border:1px solid var(--line);border-radius:8px;padding:15px 17px;background:var(--bg-2)}
+.reuse-card .who{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.reuse-card .score{font-family:var(--mono);color:var(--accent);font-size:12px;letter-spacing:1px}
+.reuse-card p{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+/* Synthesis */
+.layer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+.layer .ln{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.layer h4{margin:5px 0 8px;font-size:15px;font-family:var(--serif)}
+.layer .items{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.layer .items span{font-size:11px;background:var(--brand-soft);color:var(--brand);border-radius:4px;padding:2px 7px}
+.layer p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.blueprint{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;box-shadow:var(--shadow)}
+.stage{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stage:last-child{border-bottom:0}
+.stage .ph{font-family:var(--serif);font-size:17px;color:var(--brand)}
+.stage .ph small{display:block;font-family:var(--sans);font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-top:2px}
+.stage ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:13.5px}
+.stage li{margin:3px 0}
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.risk{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:14px 16px}
+.risk h4{margin:0 0 6px;font-size:14px}
+.risk p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.refs{columns:2;column-gap:32px;font-size:12.5px;color:var(--ink-2)}
+.refs li{margin:5px 0;break-inside:avoid}
+.empty{display:none;text-align:center;padding:40px;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:10px}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.side nav{display:flex;flex-wrap:wrap;gap:2px}.side .group,.side .foot{display:none}.layer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.two,.reuse,.risk-grid,.layer-grid{grid-template-columns:1fr}.topbar .crumb{display:none}.search{width:150px}.d-head,.d-body{padding:18px}.d-head .tagline,.badges{margin-left:0}.bar-row{grid-template-columns:120px 1fr 56px}.refs{columns:1}}
+@media print{.side,.topbar{display:none}.layout{display:block}.dossier{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="mark">RESEARCH DOSSIER · 2026.12</div>
+  <div class="group">总览</div>
+  <nav id="toc-top">
+    <a href="#overview"><span class="num">00</span>全景对照表</a>
+    <a href="#layers"><span class="num">◎</span>能力分层地图</a>
+  </nav>
+  <div class="group">逐一深度分析</div>
+  <nav id="toc-projects"></nav>
+  <div class="group">产品构思</div>
+  <nav>
+    <a href="#inspire"><span class="num">≡</span>启发与可组合方向</a>
+    <a href="#blueprint"><span class="num">▤</span>参考架构与路线图</a>
+    <a href="#risks"><span class="num">!</span>风险与许可证红线</a>
+    <a href="#refs"><span class="num">↗</span>资料来源</a>
+  </nav>
+  <div class="foot">数据口径：2026-12-31 GitHub API 实时值；对照星标取自原图（2026-12-02）。星标反映关注度，不等于工程质量或教学有效性。</div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div class="crumb">AI 时代教育学习智能体 · 开源项目研究</div>
+  <div class="tools">
+    <input id="search" class="search" type="search" placeholder="搜索项目 / 机制 / 关键词">
+    <button id="theme" class="btn" type="button">深色模式</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="kicker">AI 时代教育学习智能体 · 产品预研</div>
+  <h1>GitHub 十大 AI 学习开源项目<br>深度拆解与可组合设计研究</h1>
+  <p class="sub">面向「自学者 + K12」双场景，逐一拆解 10 个热门项目的定位、功能、技术实现、学习机制、局限与可维护性，并落到「哪些机制可以直接复用、如何组合成一个学习智能体」的产品决策上。</p>
+  <div class="meta">
+    <span class="pill">核实日期 <b>2026-12-31</b></span>
+    <span class="pill">项目数 <b>10</b></span>
+    <span class="pill">数据口径 <b>GitHub API + 官方 README / SKILL.md / 源码</b></span>
+    <span class="pill">特别说明 <b>Socratic Tutor 为仓库内单个 Skill</b></span>
+  </div>
+  <div class="callout"><strong>先给结论：</strong>这 10 个项目不是同层竞品，而是覆盖了「教材编译 → 资料与播客 → 提问与探究 → 互动课堂 → 苏格拉底辅导 → 错题与间隔重复」的完整学习生命周期。产品构思的最优解不是复刻某一个，而是以 <strong>Socratic Tutor 的教学状态机</strong> 为内核、<strong>DeepTutor 的统一工作区与可审计记忆</strong> 为骨架、<strong>OpenMAIC 的互动场景与 PBL</strong> 为趣味层、<strong>book-to-skill + Read Frog + AnkiAIUtils</strong> 为知识采集与记忆层、<strong>SurfSense 的离线隐私架构</strong> 为 K12 合规底座。</div>
+</header>
+
+<section id="overview">
+  <div class="sec-head"><span class="idx">00</span><h2>全景对照表</h2><span class="en">At a glance</span></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>项目 / 仓库</th><th>星标（今 / 原图）</th><th>许可证</th><th>主要语言</th><th>维护状态</th><th>在产品中的角色</th></tr></thead>
+    <tbody id="overview-rows"></tbody>
+  </table></div>
+  <div class="chart">
+    <h3>星标规模对照（2026-12-31 实时）</h3>
+    <p class="hint">绿色为高活跃持续迭代，橙色为放缓或停更；星标仅代表关注度，不代表教学有效性。</p>
+    <div id="stars-chart"></div>
+  </div>
+</section>
+
+<section id="layers">
+  <div class="sec-head"><span class="idx">◎</span><h2>能力分层地图</h2><span class="en">Capability layers</span></div>
+  <p style="color:var(--ink-2);margin:0 0 16px">按「学习信息流」重新排列 10 个项目，可以清楚看到每个能力层已有哪些成熟组件、哪些环节需要自己补齐。</p>
+  <div class="layer-grid">
+    <div class="layer"><div class="ln">LAYER 01 · 输入与结构化</div><h4>把材料变成可计算的知识</h4><div class="items"><span>book-to-skill</span><span>Open Notebook</span><span>SurfSense</span></div><p>解析 PDF/EPUB/网页/音视频，编译为按需加载的章节技能包、可引用知识库与多模态学习产出。</p></div>
+    <div class="layer"><div class="ln">LAYER 02 · 探究与课堂生成</div><h4>提出好问题、生成可玩场景</h4><div class="items"><span>STORM / Co-STORM</span><span>OpenMAIC</span></div><p>视角引导提问、多智能体讨论、3D/仿真/游戏/PBL 场景生成，把「看课」变成「做课、做项目」。</p></div>
+    <div class="layer"><div class="ln">LAYER 03 · 教学与对话</div><h4>不直接给答案的辅导引擎</h4><div class="items"><span>Socratic Tutor</span><span>DeepTutor</span></div><p>诊断分级、单题追问、掌握度门控、跨模式共享上下文、三层可审计学习者画像。</p></div>
+    <div class="layer"><div class="ln">LAYER 04 · 练习与记忆</div><h4>错题触发与长期保持</h4><div class="items"><span>Read Frog</span><span>AnkiAIUtils</span></div><p>真实阅读中无感采词、FSRS 间隔重复、错题定向生成解释/口诀/记忆图像、卡片改写。</p></div>
+    <div class="layer"><div class="ln">LAYER 05 · 多模态输出</div><h4>先审后播、多形态复盘</h4><div class="items"><span>PDF2Audio</span><span>Open Notebook</span><span>SurfSense</span></div><p>可编辑讲稿 → 双人播客/讲座/摘要，测验、思维导图、PPTX/HTML 导出与离线本地 TTS。</p></div>
+    <div class="layer"><div class="ln">LAYER 06 · 治理与可解释</div><h4>隐私、权限、证据链</h4><div class="items"><span>SurfSense</span><span>DeepTutor</span><span>OpenMAIC</span></div><p>默认离线与出站白名单、监护人账户、引用到页、技能导入安全闸门、沙箱执行与课程 DSL。</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head"><span class="idx">01–10</span><h2>逐项目深度分析</h2><span class="en">Project dossiers</span></div>
+  <div id="dossiers"></div>
+  <div id="empty" class="empty">没有匹配的项目，试试其他关键词。</div>
+</section>
+
+<section id="inspire">
+  <div class="sec-head"><span class="idx">≡</span><h2>启发与可组合方向</h2><span class="en">Synthesis</span></div>
+  <div class="field"><h4>一、产品内核：把「给答案」改造成「可验证的掌握闭环」</h4>
+  <p>10 个项目里最容易被低估的是 <strong>janestreet/agent_skills 的 102 行 SKILL.md</strong>。它用极低成本把通用聊天模型约束成严格私教：意图闸门（区分「查一下」与「教会我」）、4–10 子技能拆解、3–5 题诊断、0–5 级技能地图、一次只问一题且问后闭嘴、答错不揭晓答案而用更窄问题暴露矛盾、升级须经 2 次以上独立验证且至少 1 次无提示回忆、无预警旧题突袭复测、综合终考。这套规则应被实现为产品里的<strong>显式教学状态机</strong>，而不是一段随时会被对话带偏的提示词。</p>
+  <p>与之互补的是 <strong>DeepTutor 的可审计三层记忆（L1 追踪 / L2 事实 / L3 综合）</strong> 与 <strong>Mastery Path 掌握度门控</strong>，以及 <strong>Read Frog / AnkiAIUtils 的 FSRS + 错题定向补救</strong>。三者组合起来，学习才从「聊过」变成「记住并会用」。</p></div>
+  <div class="field"><h4>二、趣味与效率：用「生成式交互」替代「生成式讲义」</h4>
+  <p><strong>OpenMAIC</strong> 给出了最完整的答案：课程不是一次性 Markdown/PPT，而是版本化 DSL 描述的场景序列；AI 老师能主动操作 3D、仿真、白板、小游戏与在线编程组件；PBL v3 以里程碑推进，写出的代码在离线沙箱中验证后才发布。这正好回应「让学习过程更有趣」的目标——趣味来自<strong>可操作、可试错、有交付物</strong>，而不是把文字换成分点列表。</p>
+  <p><strong>STORM / Co-STORM</strong> 补上「不知道该问什么」这一层：视角引导提问 + 模拟专家对话 + Moderator 抛出检索到但尚未使用的材料 + 共享思维导图。适合课题探究与跨学科项目，但其代码近一年停更，建议<strong>借鉴机制而非直接部署</strong>。</p></div>
+  <div class="field"><h4>三、两个版本的组合策略（自学者 vs K12）</h4>
+  <div class="two">
+    <div class="box"><h5>自学者版：个人学习操作系统</h5><ul class="clean">
+      <li><strong>入口</strong>：book-to-skill 把买来的教材/文档编译成章节懒加载的技能包 + 术语表 + 模式库 + 速查表（借鉴其 ground_check 忠实度闸门）。</li>
+      <li><strong>主线</strong>：DeepTutor 式统一上下文工作区，对话/测验/研究/可视化/阅读共享同一资料库与三层记忆。</li>
+      <li><strong>防幻觉与防偷懒</strong>：Socratic Tutor 教学状态机 + 引用必须落到原文段落 + 确定性判题（sympy / 沙箱）优先。</li>
+      <li><strong>记忆闭环</strong>：Read Frog 式在真实网页/视频/文档中无感采词 → FSRS 复习；AnkiAIUtils 式错卡自动生成解释、个人锚点口诀与记忆图。</li>
+      <li><strong>复盘</strong>：Open Notebook / PDF2Audio 式「先审讲稿、后合成」的双人播客，通勤听课。</li>
+    </ul></div>
+    <div class="box"><h5>K12 版：互动课堂 + 家校共育</h5><ul class="clean">
+      <li><strong>底座</strong>：SurfSense 式默认离线、出站白名单、无遥测与本地索引，满足未成年人数据与校园内网约束。</li>
+      <li><strong>课堂</strong>：OpenMAIC 式多角色互动课堂、白板、五类交互 UI 与四阶段 PBL；生成代码在沙箱运行。</li>
+      <li><strong>防代写</strong>：Socratic Tutor 意图闸门与分级提问，逐步分龄调严格度；配「本题直接讲解」受限次数与挫败降难度。</li>
+      <li><strong>画像与家校</strong>：DeepTutor 监护人账户 + L1/L2/L3 证据链，家长看到「卡在哪一步、为什么卡」，而非黑箱分数。</li>
+      <li><strong>错题补救</strong>：AnkiAIUtils 式解释/口诀/图像，但必须经教师或教材答案校验后才入卡。</li>
+    </ul></div>
+  </div></div>
+</section>
+
+<section id="blueprint">
+  <div class="sec-head"><span class="idx">▤</span><h2>参考架构与分阶段路线</h2><span class="en">Blueprint</span></div>
+  <div class="table-wrap" style="margin-bottom:22px"><table>
+    <thead><tr><th>产品模块</th><th>主要借鉴对象</th><th>关键实现建议</th><th>不建议照搬的部分</th></tr></thead>
+    <tbody>
+      <tr><td>教材编译管线</td><td>book-to-skill</td><td>确定性解析（pdftotext/Docling）+ 规格驱动结构化生成；输出统一知识包 schema：索引 + 章节 + 术语 + 模式 + 速查；落地忠实度校验。</td><td>远程 MCP 搜书与第三方缓存涉及版权与合规；不分发第三方教材编译产物。</td></tr>
+      <tr><td>检索与引用</td><td>DeepTutor / SurfSense / Open Notebook</td><td>起步 SQLite + 全文/BM25 + 向量混合检索，引用到页/段；后续可插拔 LightRAG / GraphRAG。</td><td>DeepTutor 的多 RAG + 多供应商配置面过宽，MVP 先锁一套。</td></tr>
+      <tr><td>教学状态机</td><td>Socratic Tutor</td><td>Guard → Diagnostic → SkillMap → OneQuestionLoop → SurpriseReview → MasteryExam；仅在 K12 高年级启用严格模式。</td><td>ASCII 进度条与手工 save state 文本块；改为图形化进度 + 数据库持久化。</td></tr>
+      <tr><td>判题与防幻觉</td><td>Socratic Tutor / book-to-skill / AnkiAIUtils</td><td>数学/代码走 sympy 与沙箱等确定性判题；语义题用模型初判 + 二次复核；few-shot + 结构化输出 + 禁止引入原文外新事实。</td><td>同一模型既出题又判卷且无评测集，高风险考试不可自动定级。</td></tr>
+      <tr><td>互动场景引擎</td><td>OpenMAIC</td><td>版本化课程 DSL + 互动组件白名单（仿真/3D/小游戏/在线编程）+ 离线沙箱 + 可撤销编辑。</td><td>视频/图像/声音全链路生成在 MVP 阶段成本与复杂度过高。</td></tr>
+      <tr><td>记忆与画像</td><td>DeepTutor + Read Frog + AnkiAIUtils</td><td>掌握度 0–5、FSRS 记忆状态、错题原因、情绪/挫败信号分层落库；家长/教师视图只看证据链。</td><td>黑箱总分与无来源标签的「学习能力评估」。</td></tr>
+      <tr><td>音频复盘</td><td>PDF2Audio + SurfSense</td><td>模板化讲稿（播客/讲座/摘要）→ 用户审稿批注 → 本地/兼容 TTS 合成；保留文稿与播放位置。</td><td>把 PDF 原文直接外发第三方 API；K12 场景优先本地 TTS。</td></tr>
+      <tr><td>隐私与安全</td><td>SurfSense + DeepTutor + OpenMAIC</td><td>默认本地索引、出站白名单、插件默认关闭、技能导入安全闸门、路径穿越/注入清洗、内容分级过滤。</td><td>Open Notebook 默认无密码且端口监听全部网卡的部署方式。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="blueprint">
+    <div class="stage"><div class="ph">P0<small>教学闭环 MVP</small></div><ul>
+      <li>教材/笔记编译为结构化知识包（章节懒加载 + 术语表 + 引用锚点 + 忠实度校验）</li>
+      <li>苏格拉底教学状态机 + 确定性判题 + 0–5 子技能地图持久化</li>
+      <li>错题本 → 解释/个人锚点口诀 → FSRS 间隔重复；可审计学习画像（家长只读视图）</li>
+      <li>隐私基线：本地优先、引用可溯源、内容审核与快捷键式「本题直接讲」</li>
+    </ul></div>
+    <div class="stage"><div class="ph">P1<small>趣味与互动</small></div><ul>
+      <li>课程 DSL + 五类交互组件白名单（仿真、3D、小游戏、思维导图、在线编程沙箱）</li>
+      <li>多角色课堂讨论与共享白板；PBL 四阶段里程碑与可运行交付物验证</li>
+      <li>「先审讲稿后合成」的播客/讲座音频复习 + 离线 TTS</li>
+      <li>无感采集：浏览器/阅读器划词 → 结构化笔记 → 卡片（借鉴 Read Frog 的低摩擦流程，自研实现以避开 GPL）</li>
+    </ul></div>
+    <div class="stage"><div class="ph">P2<small>生态与协同</small></div><ul>
+      <li>视角引导的主题探究与动态思维导图（借鉴 Co-STORM 的 Moderator 与话语协议）</li>
+      <li>教师端班级管理、作业防代写策略与人工复核队列；技能市场 + 导入安全闸门</li>
+      <li>多模型路由（本地小模型做判题/摘要，强模型做出题/互动生成）与成本/用量可观测</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="risks">
+  <div class="sec-head"><span class="idx">!</span><h2>风险与许可证红线</h2><span class="en">Guardrails</span></div>
+  <div class="risk-grid">
+    <div class="risk"><h4>判卷公信力风险</h4><p>Socratic Tutor 由同一个模型出题、判题、定级且仓库无评测集。K12 的期末/升学相关定级必须引入确定性判题、教材答案键与教师复核，不可交给模型独断。</p></div>
+    <div class="risk"><h4>生成内容与幻觉风险</h4><p>AnkiAIUtils 的医学解释在 Anki 论坛遭医生质疑；PDF2Audio 会放大原文错误。所有 AI 解释/口诀/讲稿必须可溯源到原文，K12 内容需审核队列。</p></div>
+    <div class="risk"><h4>严格教学 vs 儿童挫败</h4><p>「一次只问一题、答错不给答案」对低龄或急查概念的用户摩擦很大。需分龄调节严格度、设鼓励与降难度阈值、保留有限的「直接讲解」出口。</p></div>
+    <div class="risk"><h4>部署与依赖过重</h4><p>DeepTutor、OpenMAIC 都是多服务系统（Python/Node/PostgreSQL/多模型供应商），STORM、PDF2Audio、AnkiAIUtils 已基本停更。优先复用设计思路与轻量模块，不把停更项目放进生产依赖链。</p></div>
+    <div class="risk"><h4>许可证约束</h4><p>MIT / Apache-2.0（DeepTutor、OpenMAIC、Open Notebook、book-to-skill、STORM、SurfSense、Jane Street Skill、PDF2Audio）可较安全集成；<strong>Read Frog 为 GPL-3.0（附商业授权）、AnkiAIUtils 为 AGPL-3.0</strong>，闭源商业化时建议只借鉴机制、独立实现。</p></div>
+    <div class="risk"><h4>版权与未成年人数据</h4><p>book-to-skill 明确不附带书籍内容、禁止分发受版权保护的编译产物；校园场景应默认离线、最小化采集、家长授权与出站白名单，避免直接照搬 Open Notebook 默认开放端口的部署配置。</p></div>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="sec-head"><span class="idx">↗</span><h2>资料来源</h2><span class="en">Primary sources</span></div>
+  <ul class="refs" id="refs-list"></ul>
+</section>
+</main>
+</div>
+
+<script>
+const P = [
+{
+ no:"01", name:"DeepTutor", repo:"HKUDS/DeepTutor", url:"https://github.com/HKUDS/DeepTutor",
+ tagline:"Agent-Native 终身个性化学习工作区：辅导、研究、创作与练习共享同一上下文",
+ stars:"70.1k", imgStars:"65.1k", license:"Apache-2.0", lang:"Python / Next.js 16 + React 19",
+ health:"hot", healthText:"极高活跃", role:"统一工作区 + 可审计记忆底座",
+ metrics:["70,108 ★（原图 65.1k，+7.7%）","8,512 forks","360 贡献者","近 30 天提交 ≥100","722 open issues","v1.8.0 · 2026-12-29"],
+ position:"香港大学 HKUDS 团队出品（2025-12-28 创建，有 arXiv 论文 2604.26962），定位为「agent-native learning workspace」——不是一个聊天框，而是把长期记忆、教材库、持久陪伴智能体、练习与创作整合在同一运行时里的个人学习操作系统。",
+ features:[
+  "<strong>统一会话上下文</strong>：Chat、Quiz、Research、Visualize、Solve、Mastery Path、Reading 等多种模式共享同一对话线索，可从提问无缝升级到多智能体解题、出题与深度研究。",
+  "<strong>Books「活书」引擎</strong>：把资料编译为包含文本、提示框、测验、闪卡、时间线、代码、图表、交互 HTML、动画、概念图等类型块的交互书，每页支持 Page Chat，可编辑块并跟踪完成度与薄弱章节。",
+  "<strong>多引擎知识中心</strong>：支持 LlamaIndex、GraphRAG、LightRAG、PageIndex、FAISS、MinerU / Docling / Tika 解析，知识库版本化并可审计索引来源；沉浸式阅读让每条论断引用到具体页。",
+  "<strong>可审计三层记忆</strong>：L1 追踪、L2 事实、L3 综合，可通过 Memory Graph 审查证据链接，跨会话与 Partners 共享。",
+  "<strong>Partners 持久陪伴</strong>：每个 Partner 有独立 SOUL.md、模型策略、资料库与记忆，可接入飞书、企微、微信、Telegram、Slack 等约 15 个 IM 渠道；另可调用本机 Claude Code / Codex 等子智能体。",
+  "<strong>生态与治理</strong>：EduHub 教育技能市场（兼容 ClawHub 与开放 Agent Skills 标准）、导入安全闸门、Co-Writer 划词 diff 审批、学习者/监护人账户、CLI + SDK + HTTP API、桌面版 / Docker / PyPI 多种部署。"
+ ],
+ arch:[
+  "Python ≥3.11（3.11–3.14）后端 + Next.js 16 / React 19 前端；单 agent loop + Tools / Capabilities 两层插件模型，WebSocket / SSE 流式输出。",
+  "RAG 层可插拔：LlamaIndex / 原生 LightRAG / GraphRAG / PageIndex + FAISS，版本化索引与可恢复的嵌入 checkpoint，避免重建整个知识库。",
+  "记忆与数据：aiosqlite、PocketBase 多用户会话隔离、按账户隔离的运行时主目录 data/；技能采用 SKILL.md（YAML frontmatter + Markdown）开放标准。",
+  "渠道层 schema 驱动，统一把 IM 入站消息转成 ChatOrchestrator turn；引入技能前执行注册表安全结论、路径穿越/压缩比/符号链接检查与 always-on 标志剥离。"
+ ],
+ insight:[
+  "<strong>统一上下文跨模式升级</strong>：一次对话可自然延伸到测验、图解、研究与练习，避免多个工具之间反复粘贴材料。",
+  "<strong>三层可审计记忆 + 证据图</strong>：把「系统认为学生是什么水平」变成可查看、可修改、有出处的透明档案，是 K12 家校沟通的关键设计。",
+  "<strong>Mastery Path 掌握度门控 + 引用到页</strong>：把「学完」定义为可验证的能力与原文依据，而不是完成阅读时长。",
+  "<strong>人在环 diff 审批</strong>：Co-Writer 对选中文本重写时展示 accept/reject diff，适合把 AI 介入学习产出控制在可审阅范围。"
+ ],
+ pro:"功能覆盖最广、迭代速度极快（约每周多个版本）、Apache-2.0 宽松、中文本地化完整、有论文/文档/社区与技能生态；既有桌面版又有 Docker 与 CLI，可按需裁剪。",
+ con:"部署与配置面重（Python+Node+多种模型/嵌入/搜索供应商），722 个未关 issue 说明快速迭代伴随稳定性成本；Windows 桌面预览版未签名；教学严格度与 K12 内容安全/课堂管理并非开箱即用，需自行加内容过滤与教师管控。",
+ activity:"贡献者 360、近 30 天提交 ≥100、v1.8.0 于 2026-12-29 发布，Discord / 飞书 / 微信社群活跃，明确在招募维护者。综合判断为<strong>高可维护性</strong>，但需锁定版本并关注 breaking changes。",
+ scenes:"自学者终身知识工作台、研究型学习与教材精读、需要家长可见学习证据的家庭辅导原型、教育智能体平台的参考架构。",
+ selfVal:"★★★★★ 可直接作为个人学习操作系统使用或作为主架构蓝本；三层记忆、Books 活书、引用到页、技能市场均可复用。",
+ k12Val:"★★★★☆ 监护人账户、可审计画像、掌握路径与来源引用高度契合家校共育；需补齐未成年人内容安全、作业防代写与班级/教师管理。"
+},
+{
+ no:"02", name:"OpenMAIC", repo:"THU-MAIC/OpenMAIC", url:"https://github.com/THU-MAIC/OpenMAIC",
+ tagline:"Open Multi-Agent Interactive Classroom：一键把主题或文档变成可说、可玩、可做的多智能体课堂",
+ stars:"49.8k", imgStars:"45.5k", license:"MIT", lang:"TypeScript / Next.js 16 + React 19",
+ health:"hot", healthText:"极高活跃", role:"互动课堂 + PBL + 生成式交互界面",
+ metrics:["49,807 ★（原图 45.5k，+9.5%）","7,635 forks","155 贡献者","近 30 天提交 ≥100","68 open issues","v1.8.0 · 2026-12-30"],
+ position:"清华大学 MAIC 团队（有 JCST'26 论文及 NAACL 2025 SimClass 相关工作）打造的开源多智能体互动课堂。核心主张是「一键把任意主题或材料变成沉浸式课堂」，由 AI 老师与 AI 同学共同讲授、讨论、画图、演示与组织项目，是目前清单中趣味性与互动形态最完整的项目。",
+ features:[
+  "<strong>两阶段一键建课</strong>：输入主题或 PDF / Word / PPT / 表格 / 图片 / 音视频材料，先生成结构化大纲，再逐项产出幻灯片、测验、互动模块与 PBL 场景。",
+  "<strong>多智能体课堂</strong>：课堂讨论、圆桌辩论、自由问答、实时共享白板（逐步推公式、画流程图）、语音讲解与聚光灯/激光笔动作；学生可随时插话或被点名。",
+  "<strong>Deep Interactive Mode</strong>：五类生成式交互 UI——3D 可视化、过程仿真、知识小游戏、思维导图、浏览器在线编程；AI 老师还能主动操作 UI 高重点、设条件、给提示。",
+  "<strong>PBL v3 四阶段项目制</strong>：讨论并决策 → 审阅计划 → 编写并测试代码 → 测验复盘，由导师/规划者/代码智能体协作，生成的可运行 Python/Java 项目先在离线沙箱验证再发布。",
+  "<strong>Agent Workbench 与技能接入</strong>：对话式建课与增量编辑（原子 patch 场景 DSL）、PPTX 导入保留版式、课程级「Fix with AI」、内置教学风格技能；提供 SKILL.md 可接入 OpenClaw / Codex / DeepSeek / WorkBuddy 与飞书、Slack、Telegram。",
+  "<strong>全形态导出</strong>：可编辑 .pptx、离线可播放单文件 .html、课堂 ZIP、可选 MP4 视频导出。"
+ ],
+ arch:[
+  "Next.js 16 App Router + React 19 + TypeScript 5 + Tailwind 4；monorepo 拆出 @openmaic/dsl、geometry、renderer、editor、importer、exporter、generation、storage 等包。",
+  "v1.8.0 引入独立 Runtime 进程（Node + TypeBox/OpenAPI 契约 + TypeScript SDK + openmaic CLI）与零配置捆绑 PostgreSQL 16；Zustand 管理前端状态。",
+  "lib/chat/pi 服务端 Pi director loop 调度 call_agent；lib/playback 播放状态机（idle → playing → live）与 lib/action 动作执行引擎（语音、白板、聚光灯、激光）。",
+  "PostgreSQL 持久化课程文档、学习者进度、测验、材料与 durable agent sessions（支持 lease 执行与 resume/steer），资产可放 PG 或 S3；可选 MinerU / MiniCPM-OCR、FunASR、VoxCPM2 声音克隆、Chromium+FFmpeg 渲染服务。"
+ ],
+ insight:[
+  "<strong>课程 DSL 化</strong>：把「课」存为可版本化、可原子 patch、可撤销的场景数据，而非一次性生成的静态页面，这是可持续编辑与协作的前提。",
+  "<strong>AI 主动操作交互组件</strong>：老师不只输出文字，而是驱动仿真参数、高亮白板、设置实验条件——把「讲知识」变成「带探索」。",
+  "<strong>PBL 里程碑 + 沙箱验收</strong>：以可运行交付物作为学习完成标准，是「有趣」与「有效」之间的桥梁。",
+  "<strong>互动组件自动生成白名单</strong>：3D / 仿真 / 游戏 / 思维导图 / 在线编程五类模板，可直接作为产品化互动能力的起点。"
+ ],
+ pro:"互动形态与课堂临场感最强，工程化与版本迭代非常成熟（2026 年几乎每月多个版本），安全加固密集（SSRF、DNS rebinding、幻灯片 HTML 清洗等），MIT 许可，文档与中英文社区齐全，甚至已有清华公开课实践。",
+ con:"生成链路依赖文本/图像/视频/TTS/ASR 多种模型服务，使用成本高；Node ≥24 + PostgreSQL + 可选渲染服务使部署偏重；版本升级存在 breaking changes；互动组件与项目代码质量强依赖底层模型能力，需沙箱与审核兜底。",
+ activity:"155 贡献者、近 30 天提交 ≥100、v1.8.0 于 2026-12-30 发布，68 open issues（相对于体量很健康），Discord 与飞书社区活跃。综合<strong>高可维护性</strong>。",
+ scenes:"K12 课堂与兴趣拓展课、项目制/研究性学习、优质互动课件生产、公开课程与教师备课；自学者可用它生成可操作的实验课与项目实战。",
+ selfVal:"★★★★☆ 适合需要动手实验与项目实战的自学者（编程、物理、数据等），互动仿真与 PBL 沙箱价值高；但自学轻量问答场景显得过重。",
+ k12Val:"★★★★★ 清单中最贴合 K12「有趣 + 高效」目标的项目；多角色课堂、白板、五类交互组件与 PBL 四阶段可直接映射为产品设计，需叠加内容分级与课堂管理。"
+},
+{
+ no:"03", name:"Open Notebook", repo:"lfnovo/open-notebook", url:"https://github.com/lfnovo/open-notebook",
+ tagline:"隐私优先、多模型、可自托管的开源 NotebookLM 替代品，愿景是「每个人的认知伙伴」",
+ stars:"43.5k", imgStars:"42.4k", license:"MIT", lang:"TypeScript / Python",
+ health:"hot", healthText:"高活跃", role:"资料库 + 多说话人播客 + REST/MCP 接口",
+ metrics:["43,459 ★（原图 42.4k，+2.5%）","5,033 forks","152 贡献者","近 30 天 65 次提交","144 open issues","v1.16.0 · 2026-11-29"],
+ position:"面向研究者、学生与独立学习者的本地优先知识工作台：把 PDF、视频、音频、网页等资料归拢到多个 Notebook，进行全文与向量检索、带引用的对话、AI 笔记，并生成可精细控制的多人播客。官方定位不是「笔记软件」而是「认知伙伴」。",
+ features:[
+  "<strong>多 Notebook + 多模态来源</strong>：按课题组织资料库，支持 PDF、网页、YouTube、音视频、Office 文档与纯文本。",
+  "<strong>上下文对话与智能检索</strong>：全文 + 向量混合搜索，回答引用所用来源、笔记与洞察；可精细选择哪些内容进入模型上下文。",
+  "<strong>专业播客生成</strong>：1–4 位说话人、自定义 Episode Profile、完整脚本控制，比 Google NotebookLM 固定的双人对谈更灵活。",
+  "<strong>内容转换与开放接口</strong>：内置与自定义 Transformations（摘要、抽取等）；完整 REST API 与 MCP 集成，可被 Claude Desktop / VS Code 等外部智能体调用。",
+  "<strong>模型与部署自由</strong>：20+ 提供商（OpenAI、Anthropic、Google、Mistral、Ollama、LM Studio、vLLM、OpenRouter、DashScope 等），Docker Compose 两服务启动，可选密码保护与 API Key 加密。"
+ ],
+ arch:[
+  "Python + FastAPI 后端与后台 worker + Next.js / React 前端 + SurrealDB；LangChain / Esperanto 统一抽象 LLM、嵌入、STT、TTS 提供商。",
+  "docker-compose 仅含 surrealdb 与 open_notebook 两个服务；OPEN_NOTEBOOK_ENCRYPTION_KEY 加密存储用户填入的 API Key。",
+  "细粒度上下文控制 + 引用记录 + 完整 REST API / MCP  exposing，便于把资料库接到更大的智能体编排中。"
+ ],
+ insight:[
+  "<strong>资料 → 笔记 → 对话 → 播客</strong> 的加工流水线：把同一份学习材料转成多种认知形态，照顾视觉、阅读与听觉不同偏好。",
+  "<strong>细粒度上下文授权</strong>：用户决定哪些资料进入模型，对家校/课题组共享资料时是必要的权限设计。",
+  "<strong>可编辑脚本的多人播客</strong>：不是「一键黑盒出音频」，而是允许改脚本、定角色、配音色，把音频纳入可审校的学习产出。",
+  "<strong>REST + MCP 开放</strong>：让学习资料库成为智能体可调用的能力，而非孤岛应用。"
+ ],
+ pro:"隐私与模型自由度极高（可全本地 Ollama），多语言 UI 含简繁中文，Docker 两分钟启动，播客控制力强，REST/MCP 可编程，社区与文档完善，MIT 许可。",
+ con:"默认无密码且 UI(8502)/API(5055) 监听所有网卡，README 明确要求共享网络时绑定 127.0.0.1 或设密码；引用粒度官方自评仍属基础级；实时前端更新、异步处理、跨 Notebook 资料复用仍在路线图；无原生间隔重复或掌握度评测，不能单独构成教学闭环。",
+ activity:"152 贡献者、近 30 天 65 次提交、v1.16.0 于 2026-11-29 发布，Discord / Discussions 活跃，路线图克制清晰。综合<strong>高可维护性</strong>。",
+ scenes:"研究型自学与文献整理、把课程资料转成通勤音频、隐私敏感的个人/机构知识库、需要 API/MCP 接入的自定义学习工作流。",
+ selfVal:"★★★★★ 自学者的资料中枢与音频复盘工具；多模型 + 本地部署 + 可编程接口特别适合深度知识管理。",
+ k12Val:"★★★☆☆ 资料库与播客可复用，但缺少教学评测、防代写与未成年人权限体系；若用于校园，必须修正默认网络暴露并补教师/家长权限。"
+},
+{
+ no:"04", name:"book-to-skill", repo:"virgiliojr94/book-to-skill", url:"https://github.com/virgiliojr94/book-to-skill",
+ tagline:"把书籍与文档编译为可按需加载的 Agent Skill——提取结构，而不是做摘要",
+ stars:"41.4k", imgStars:"39.5k", license:"MIT", lang:"Python",
+ health:"hot", healthText:"高活跃", role:"教材编译与上下文成本控制",
+ metrics:["41,390 ★（原图 39.5k，+4.8%）","4,451 forks","70 贡献者","近 30 天 79 次提交","36 open issues","v2.2.0 · 2026-12-20"],
+ position:"解决「买了一本好书，三个月后连第 7 章存在都忘了」的问题。它把技术书、文档文件夹或资料集合一次性编译为符合开放 Agent Skills 标准的结构化技能包，让智能体在需要时只加载相关章节，而不是每次把整本书塞进上下文。作者提出「发现循环税（Discovery Loop Tax）」概念：PDF 阅读型 Agent 每轮反复翻目录和回溯的成本，应在转换时一次性付清。",
+ features:[
+  "<strong>双入口</strong>：本地文件/文件夹/Glob（`/book-to-skill ./my-book.pdf`）与 MCP 远程增量搜索阅读（按标题/作者/ISBN/DOI，默认私有发布、不落盘全文）。",
+  "<strong>结构化产物</strong>：`SKILL.md`（核心心智模型 + 章节索引）、`chapters/ch*.md`（按需加载）、`glossary.md`（术语表 + 章节引用）、`patterns.md`（技术/算法/模式）、`cheatsheet.md`（决策表与速查规则）。",
+  "<strong>更新与合并</strong>：支持 analyze-only、从分析生成、以及 fold-in 把新资料合并进既有技能。",
+  "<strong>跨宿主通用</strong>：`npx skills add virgiliojr94/book-to-skill`，同一套格式可在 GitHub Copilot CLI、Amp、Claude Code、Codex、Hermes Agent、OpenCode、OpenClaw 中使用；另提供本地 Web UI（Book-to-Skill Studio）。"
+ ],
+ arch:[
+  "两半架构：确定性 Python 提取器（document → clean text + metadata）+ 规格驱动生成器（宿主 Agent 遵循 SKILL.md / GENERATION.md 生成结构化技能）。",
+  "格式适配：pdftotext / pypdf / pdfminer.six（纯文本型 PDF）、Docling（代码/表格/公式型技术书，约 1.5s/页）、ebooklib + BeautifulSoup（EPUB）、python-docx、Calibre（MOBI/AZW3）等；扫描版 PDF 会检测并提示先做 OCR。",
+  "质量与安全链：sanitize.py 清洗零宽/双向文本与提示注入、scan_generated_skill.py 安全扫描、validate_skill.py 跨 6 种宿主校验、ground_check.py 忠实度闸门（主张必须落在对应章节且数量匹配）；1,200+ pytest 测试跑在 CI 上。",
+  "零网络核心：Python 包本身不发外网请求、不写 full_text.txt；远程读取由宿主配置的 MCP 完成并可设 provider 白名单策略。"
+ ],
+ insight:[
+  "<strong>「教材 → 结构化技能包」编译范式</strong>：索引、章节懒加载、术语表、模式库、决策速查表，比摘要更接近可调用的知识。",
+  "<strong>忠实度闸门 ground_check</strong>：确保生成的每条主张都能回到具体章节，是反幻觉的工程化手段。",
+  "<strong>成本前置</strong>：把结构化开销一次性付在转换阶段，查询成本与答案长度成正比（README 给出 24–51× token 节省的估测，但明确标注该比值未经实测、回答准确性尚未测量）。",
+  "<strong>版权边界清晰</strong>：不附带任何书籍原文，产物定位为「自己的结构化笔记」，默认禁止分发第三方受版权保护作品的编译技能。"
+ ],
+ pro:"工程严谨度在清单中名列前茅（1200+ 测试、CI、注入清洗、忠实度校验、6 宿主验证），上下文成本控制优秀，跨 Agent 宿主可移植，文档与多语言齐全，MIT 许可。",
+ con:"主要面向结构化技术书与文档，扫描 PDF 需先 OCR；产出质量依赖宿主 Agent 与模型能力，作者明确承认「回答准确性尚未测量」；远程 MCP 搜书涉及版权授权与第三方服务器临时缓存风险；它只做知识编译与查询，不含互动教学、练习调度或画像。",
+ activity:"70 贡献者、近 30 天 79 次提交、v2.2.0 于 2026-12-20 发布，36 open issues，作者以个人时间持续维护并开放赞助。综合<strong>高可维护性</strong>，但属单人核心维护，需关注长期接力。",
+ scenes:"自学者把教材、规范、论文集合与读书笔记编译为随身可用的知识技能；教师/团队把自有教辅、课标、内部手册编译为助教知识包（须确保授权）。",
+ selfVal:"★★★★★ 自学者的「教材编译器」，是把厚重资料转成可按需调用知识的最优参考；章节懒加载 + 术语/模式/速查结构值得直接采用。",
+ k12Val:"★★★★☆ 适合把校本资料、课标解读、自有讲义编译为助教知识源，配合 ground_check 提升答案可溯源性；严禁把受版权保护的整本教材编译产物对外分发。"
+},
+{
+ no:"05", name:"STORM / Co-STORM", repo:"stanford-oval/storm", url:"https://github.com/stanford-oval/storm",
+ tagline:"从「不知道该问什么」出发：视角引导提问、模拟专家对话与带引用的长文策展",
+ stars:"32.1k", imgStars:"32.0k", license:"MIT", lang:"Python",
+ health:"cold", healthText:"已明显停更", role:"探究式提问与多智能体共研机制",
+ metrics:["32,109 ★（原图 32.0k，基本持平）","3,036 forks","23 贡献者","近 90 天 0 提交","137 open issues","v1.1.0 · 2025-01-23；最后推送 2025-09-30"],
+ position:"斯坦福 OVAL 的学术型知识策展系统（NAACL 2024 STORM、EMNLP 2024 Co-STORM，公开研究预览超 7 万人使用）。它抓住研究代理最难的问题：不是「怎么回答」，而是「该提出哪些问题才能覆盖未知」。Co-STORM 进一步让人加入多智能体讨论，共同策展知识。",
+ features:[
+  "<strong>两阶段写作</strong>：预写作（联网检索、收集参考、生成层级提纲）→ 写作（按提纲逐节生成带引文的长文），另含文章润色模块。",
+  "<strong>视角引导提问</strong>：先调查同类主题的现有文章目录，提取不同视角（如经济学家、活动策划者、体育记者），用视角作为潜变量控制提问广度。",
+  "<strong>模拟对话</strong>：Wikipedia Writer 与 Topic Expert 基于检索结果进行多轮问答，后续问题依赖刚读到的内容，解决「深度」问题。",
+  "<strong>Co-STORM 协作话语</strong>：多个 LLM 专家 + Moderator（专门抛出检索到但尚未使用的启发性问题）+ 人类用户随时插话引导；维护动态更新的<strong>共享思维导图</strong>以降低长对话的认知负荷。",
+  "<strong>可换检索源与数据集</strong>：Bing / You.com / Brave / Serper / Tavily / SearXNG / VectorRM（自有文档）；发布 FreshWiki 与 WildSeek 数据集；提供 Streamlit demo light。"
+ ],
+ arch:[
+  "Python 库 `knowledge-storm`，基于 dspy 的模块化接口（knowledge_storm/interface.py），四大模块 Knowledge Curation / Outline Generation / Article Generation / Article Polishing 可独立替换。",
+  "litellm 统一接入语言与嵌入模型；支持按阶段分配不同成本模型（模拟对话用便宜快模型，带引文成文用强模型）。",
+  "Co-STORM 通过 co_storm_agents.py 定义专家/Moderator 策略，engine.py 的 DiscourseManager 管理轮次策略，思维导图组织共享概念空间。"
+ ],
+ insight:[
+  "<strong>视角 = 提问广度的控制器</strong>：给「陌生主题」自动生成多角色视角，能显著改善学生和自学者「问不出好问题」的困境。",
+  "<strong>模拟对话驱动追问</strong>：问题必须建立在刚读到的资料上，与苏格拉底式追问互补——一个负责向外探索，一个负责向内验证。",
+  "<strong>Moderator + 共享思维导图</strong>：由系统主动引入「材料里有但你还没讨论过」的角度，适合课题研讨与课堂圆桌；动态思维导图可作为长探究过程的可视化记忆。",
+  "<strong>人在环插话</strong>：允许学习者随时改变探究方向，而不是被动消费一份报告。"
+ ],
+ pro:"学术根基扎实（两篇顶会论文 + 公开数据集），机制拆解干净、模块接口清晰、引用可追溯，MIT 许可；「视角引导 + 模拟对话 + 协作话语」至今仍是深度研究类系统的经典设计。",
+ con:"<strong>明显停更</strong>：近 90 天 0 提交、v1.1.0 停留在 2025-01、最后推送 2025-09-30，依赖旧版 dspy/litellm，直接用于生产需自行现代化维护；官方明确生成文章非出版级、需大量编辑；面向长文写作而非实时教学/判题；需要搜索 API Key 且检索成本不可忽略。",
+ activity:"32.1k 星但 23 贡献者、近一年无代码推送、137 open issues 未系统清理，属于<strong>高关注度、低维护度</strong>的研究型项目。建议「学机制、不依赖代码」。",
+ scenes:"自学者课题预习与文献综述、跨学科主题探究；K12 研究性学习/项目式学习的提问脚手架与讨论流程设计参考。",
+ selfVal:"★★★★☆ 视角引导提问与人在环共研机制非常适合自学探究；但不建议把停更代码作为长期依赖，宜抽取算法思想自建。",
+ k12Val:"★★★☆☆ 作为「研讨会式学习」的机制参考（Moderator、思维导图、多视角提问）价值高；直接产品化需重做前端、内容安全与年龄适配。"
+},
+{
+ no:"06", name:"SurfSense", repo:"MODSetter/SurfSense", url:"https://github.com/MODSetter/SurfSense",
+ tagline:"可物理隔离运行的桌面私有 AI：面向机密文档的开源 NotebookLM 替代，且能编辑你的文件",
+ stars:"17.7k", imgStars:"17.3k", license:"Apache-2.0", lang:"Python / TypeScript",
+ health:"mid", healthText:"活跃但分支分离", role:"离线隐私底座 + 多格式学习材料加工",
+ metrics:["17,713 ★（原图 17.3k，+2.4%）","1,770 forks","117 贡献者","70 open issues","v2.4.0 · 2026-11-24；最后推送 2026-12-30"],
+ position:"从早期「连接 Slack / Linear / Jira / Notion / YouTube 的个人知识研究代理」演化为今天<strong>可离线/物理隔离运行的桌面应用</strong>：面向合同、内部资料、课程讲义等不愿上云的文档，在本机完成解析、索引、问答、创作与编辑。托管 Web 版已于 2026-10-18 退役，全面转向本地桌面与自托管 Docker。",
+ features:[
+  "<strong>带引文的本地问答</strong>：Wikipedia/Perplexity 式引用回答，索引与提问日志留在本机，无需账号。",
+  "<strong>全格式研究与编辑</strong>：PDF（含扫描 OCR，中/日/拉丁文）、Word（以修订模式与批注编辑）、Excel（读公式、pandas 分析绘图）、PPT、CSV、图片、EPUB/MOBI/AZW3、音频本地转录；编辑与转换一律生成副本，不改原件。",
+  "<strong>一键生成学习产物</strong>：摘要、交互式闪卡、选择题测验、可缩放 Markmap 思维导图、可编辑 PPTX、DOCX、XLSX、自包含 HTML、排版 PDF、离线双人播客（Kokoro-82M 本地配音）、插图与信息图；「学习指南」可组合摘要+闪卡+测验。",
+  "<strong>默认离线的治理设计</strong>：出站连接默认关闭 + egress 面板逐项授权，无遥测、无崩溃上报；MCP 插件注册表默认关闭、显式允许后启用；可接 SearXNG 与网页/YouTube 字幕。"
+ ],
+ arch:[
+  "跨平台桌面安装包（Windows x64 / macOS Apple Silicon / Linux AppImage·deb）+ Docker 自托管；解析、分块、嵌入在用户电脑完成，索引存 SQLite（`~/.surfsense`）。",
+  "模型可选任意 OpenAI-compatible API 或本地模型；文档解析、检索模型与 Kokoro-82M 播客声音随安装包分发，也可用断网 ingest PDF 的方式验证离线能力。",
+  "源码按 surfsense_backend / surfsense_web / surfsense_browser_extension / surfsense_local 组织，社区本地版在 dev 分支迭代，插件通过 MCP server registry 挂载。"
+ ],
+ insight:[
+  "<strong>默认离线 + 出站白名单 + 无遥测</strong>：对 K12 未成年人数据、学校内网与隐私敏感家庭是最高优先级的合规架构样板。",
+  "<strong>「只生成副本、原件不变」</strong>：对讲义/作业/合同的 AI 编辑以修订痕迹与批注呈现，保留教师与学生的审阅权。",
+  "<strong>同一来源集 → 多模态学习产物</strong>：摘要、闪卡、测验、思维导图、播客、PPT 一次加工，直接对应预习—练习—复习多阶段。",
+  "<strong>插件与网络权限显式授权</strong>：把外部连接当作需要用户批准的能力，而不是默认开启。"
+ ],
+ pro:"数据主权最强（可完全断网运行）、格式覆盖与文档编辑能力突出、学习产物形态丰富、Apache-2.0、无账号无遥测、中文界面与中文 OCR 支持。",
+ con:"托管 Web 版退役带来迁移成本；主分支近期提交节奏与 dev 分支分离（主分支近 30 天 0 提交但 12-30 有推送）；Office 转 PDF 需另装 LibreOffice，图像编辑需另配图像模型；安装包较重；离线播客质量弱于商业 NotebookLM，视频概览尚未实现。",
+ activity:"117 贡献者、v2.4.0（2026-11-24）、最后推送 2026-12-30，Discord / Discussions 活跃，README 与多语言文档有严格维护规范。综合<strong>中高可维护性</strong>（留意 dev/main 分支差异）。",
+ scenes:"学校/家庭敏感资料本地处理、离线课堂与内网知识库、教师备课材料多形态加工、合同/研究资料私有问答。",
+ selfVal:"★★★★☆ 适合重视隐私与多格式材料加工的自学者；闪卡/测验/思维导图/播客一站式生成很实用。",
+ k12Val:"★★★★★ 最值得作为 K12 合规底座的架构参考：本地索引、出站白名单、无遥测、副本式编辑与产物可审校，几乎逐条对应未成年人数据保护要求。"
+},
+{
+ no:"07", name:"Socratic Tutor", repo:"janestreet/agent_skills", url:"https://github.com/janestreet/agent_skills",
+ tagline:"Jane Street 开源的一份 102 行 SKILL.md：一次只问一题、答错不揭晓答案的严格私教",
+ stars:"22.8k*", imgStars:"14.0k*", license:"MIT", lang:"Markdown（单个 SKILL.md）",
+ health:"mid", healthText:"意图冻结参考件", role:"苏格拉底教学状态机（产品内核）",
+ metrics:["所在仓库 22,814 ★（原图 14.0k*，+63%）","1,625 forks","3 贡献者","最后推送 2026-11-30","无 Release","唯一文件 socratic-tutor/SKILL.md"],
+ position:"<strong>特别注意：这不是独立应用</strong>，而是 Jane Street 在其内部日常使用的 agent_skills 仓库中导出的唯一一个技能（`socratic-tutor/SKILL.md`，102 行，MIT），图中的 14.0k* 星标注明为「所在仓库星标」。它以极轻的纯 Markdown 规范，把任何支持 SKILL.md 的 Agent 或聊天机器人转化为严格苏格拉底式私教，是清单里<strong>教学机制密度最高</strong>的一份设计。",
+ features:[
+  "<strong>意图闸门</strong>：仅当「teach me / tutor me / quiz me / drill me / help me master」等明确教学请求时进入教学循环；「explain X / what is X」正常回答；意图含糊时先问一句确认，避免误把用户拖进测验。",
+  "<strong>诊断与技能地图</strong>：把主题拆为 4–10 个具体子技能（大主题建两层树），先出 3–5 道由易到难摸底题，诊断完成前不教学；随后展示 0–5 级 ASCII 进度条（0 未察觉 → 3 需帮助 → 4 能独立做 → 5 能教别人并处理边界）。",
+  "<strong>一次只问一题</strong>：问题发出后消息立即结束，不附提示、示例或讲解；偏好要求预测结果、解释原因、找出似是而非说法中的漏洞、迁移到新情境。",
+  "<strong>严格评估</strong>：答错不直接给答案，而是换更窄的问题暴露推理矛盾，连错 2–3 次才简短解释并立即换角度复测；答对时偶尔「唱反调」检验能否辩护；不奉承。",
+  "<strong>掌握与巩固</strong>：升级须经 2 次以上独立验证且至少 1 次为无提示回忆；无预警穿插旧模块复测，失败即降级；全部达目标等级（默认 4/5）后执行跨知识点综合终考。",
+  "<strong>用户控制命令</strong>：show progress / harder / easier / just tell me（仅跳过当前一题）/ save state / resume from（手工复制状态块续学）。"
+ ],
+ arch:[
+  "纯文本规范：YAML frontmatter（name + description 含触发词与不适用范围）+ Markdown 正文，零代码、零依赖、零检索、零持久化、零评测集。",
+  "跨宿主可移植：拷入支持开放 Agent Skills 标准的 Agent skills 目录，或把正文粘贴进任意聊天机器人的系统提示词即可生效。",
+  "状态全部存在于对话上下文；跨会话续课依赖用户手工保存 `save state` 输出的状态块并在新会话用 `resume from:` 粘贴恢复。"
+ ],
+ insight:[
+  "<strong>防代写闸门</strong>：区分「查概念」与「真学会」，从源头防止 AI 把答案直接喂给学生——这是教育智能体最稀缺的交互约束。",
+  "<strong>「等级是挣来的，不是给的」</strong>：2+ 独立验证 + 至少 1 次无提示回忆 + 5 级需处理边界并能讲给别人听，把掌握度定义成可检验行为。",
+  "<strong>无预警间隔突袭复测 + 失败降级</strong>：把「间隔重复」从单词卡片扩展到概念与技能。",
+  "<strong>单题停顿 + 反奉承 + 有限出口</strong>：一次只给一个问题并停住、不夸奖式敷衍，同时保留 `just tell me` 的用户主权。"
+ ],
+ pro:"极轻量、零依赖、机制清晰可审计、可移植到任意 Agent，社区传播度极高（从 2026-11 开源后迅速破 2 万星）；作为教学交互规范，它的性价比无可替代。",
+ con:"无持久化与错题库（靠手工粘贴状态块）；同一模型既出题又判卷且仓库无评测集，外部评测贡献 PR 未被合并；无资料检索与教材 grounding；Jane Street 明确声明不接受新技能或文本修改 PR（只作参考、不可共建）；纯 ASCII 进度对 K12 低龄不友好，严格模式对「只想快速查概念」的用户摩擦大。",
+ activity:"22.8k 星但仅 3 位贡献者、最后推送 2026-11-30、无 Release、明确不接收文本 PR，属于<strong>「高影响力、冻结参考件」</strong>。适合提炼为产品规格，不适合期待社区共同维护。",
+ scenes:"自学者深度攻坚（SQL、算法、财务模型、语言等需要真掌握的硬技能）；K12 中高年级探究答疑与作业防代写辅导逻辑。",
+ selfVal:"★★★★★ 自学者的「严格私教内核」，可直接作为个人学习智能体的对话规则基线；建议补上持久化、教材引用与图形化进度。",
+ k12Val:"★★★★★ 最值得产品化的教学机制：意图闸门、分级追问、无提示回忆与防直接给答案直击「一看就会、一做就废」；需分龄调严格度、增加情绪/挫败监测与教师复核。"
+},
+{
+ no:"08", name:"Read Frog 陪读蛙", repo:"mengxi-ream/read-frog", url:"https://github.com/mengxi-ream/read-frog",
+ tagline:"浏览器里的 AI 语言学习扩展：把网页阅读、字幕与 PDF/EPUB 变成生词采集 + FSRS 复习闭环",
+ stars:"10.8k", imgStars:"10.6k", license:"GPL-3.0（附商业授权）", lang:"TypeScript",
+ health:"hot", healthText:"极高活跃", role:"真实内容中的无感采集 + FSRS 记忆",
+ metrics:["10,826 ★（原图 10.6k，+2.1%）","858 forks","68 贡献者","近 30 天提交 ≥100","49 open issues","v1.72.3 · 2026-12-31"],
+ position:"沉浸式翻译的开源替代，但目标不止翻译，而是「让日常阅读成为语言学习」：用户在真实网页、YouTube/X/Netflix 字幕、PDF 与 EPUB 中遇到生词，一键进入 Notebase 并转为按 FSRS 间隔重复调度的闪卡，学习几乎不打断阅读流。",
+ features:[
+  "<strong>双语 / 仅译文 / 上下文感知</strong>：提取页面标题与精简 Markdown 正文作为上下文，使技术术语与文学表达按语境准确翻译；模式切换即时重译无需刷新。",
+  "<strong>划词工具条与行间词注</strong>：选中即流式翻译、按语言水平解释、TTS 朗读；行间注释把词义写在词下不破坏排版，支持 Alt+Shift+P 批量标注全文。",
+  "<strong>字幕与文档翻译</strong>：YouTube / X / Netflix 等视频字幕、网页 PDF 与 EPUB 阅读器。",
+  "<strong>Custom AI Actions</strong>：自定义提示词、结构化输出字段、模型与图标，做词典/改写/摘要/讲解，结果可映射保存进 Notebase。",
+  "<strong>闪卡与 FSRS</strong>：生词、释义、例句、翻译与阅读笔记汇入 Notebase，自定义卡片模板，复习时按 Again / Hard / Good / Easy 反馈，由 FSRS 调度在遗忘临界点重现；支持 20+ AI 提供商。"
+ ],
+ arch:[
+  "WXT 浏览器扩展框架构建 Chrome / Edge / Firefox / Safari 多端；React + TypeScript + Vite + Tailwind。",
+  "关键依赖体现工程化：Vercel AI SDK（ai / @ai-sdk/react）、oRPC 类型安全契约、@webext-core/isolated-element 与 messaging（隔离样式与跨上下文通信）、TanStack Query/Store/Form、Lexical 编辑器、CodeMirror、@wxt-dev/i18n。",
+  "FSRS 间隔重复调度器；Changesets / commitlint / Vitest / oxlint / Nx 的工程与测试体系；许可证为 GPL-3.0 并附加商业授权授予条款。"
+ ],
+ insight:[
+  "<strong>低摩擦采集闭环</strong>：遇到生词 → 划词 → 入 NoteBase → 自动成卡 → FSRS 复习，是「学习发生在真实内容里」的最佳范例，比单独打开背单词 App 更可持续。",
+  "<strong>脚手架梯度</strong>：双语对照 → 行间注释 → 上下文解释 → 选词精读，可按语言水平渐进撤除辅助。",
+  "<strong>自定义 AI Actions + 结构化输出</strong>：让教师/学生自行定义学科动作（如「解释这个公式」「出一道同类题」），是把通用扩展变成学科工具的关键机制。",
+  "<strong>FSRS 调度 + 四档反馈</strong>：比手写复习计划更科学，且与 Anki 生态思路一致。"
+ ],
+ pro:"高频迭代（当天发版）、场景刚需、跨浏览器覆盖、工程规范严格、对用户学习流干扰极小，中文社区与文档齐全。",
+ con:"GPL-3.0（附商业授权）对闭源商业化不友好；聚焦语言学习而非通用学科知识点；依赖外部模型与网页 DOM，动态页面/反爬站点稳定性有挑战；卡片与复习功能仍在持续演进中。",
+ activity:"68 贡献者、近 30 天提交 ≥100、v1.72.3 于 2026-12-31 发布，49 open issues，Discord / 微信群活跃。综合<strong>极高可维护性</strong>。",
+ scenes:"外语自学与双语阅读、K12 英语/双语原版材料阅读与词汇积累、英文网页与视频字幕学习。",
+ selfVal:"★★★★★ 语言自学者的日常入口；「真实材料采集 + FSRS」闭环也适用于把任意学科术语做成持续复习流。",
+ k12Val:"★★★★★ 英语/双语学习场景高度适配，浏览器扩展形态便于在学校现有网页资源上叠加；闭源商业产品需先厘清 GPL/商业授权，或借鉴机制自研。"
+},
+{
+ no:"09", name:"PDF2Audio", repo:"lamm-mit/PDF2Audio", url:"https://github.com/lamm-mit/PDF2Audio",
+ tagline:"PDF 转播客 / 讲座 / 摘要的轻量原型：先出可编辑讲稿，再逐句合成音频",
+ stars:"1.4k", imgStars:"1.4k", license:"Apache-2.0", lang:"Jupyter Notebook / Python",
+ health:"cold", healthText:"基本停更", role:"可编辑讲稿 → 音频复盘原型",
+ metrics:["1,385 ★（原图 1.4k）","179 forks","1 位贡献者","近 90 天 0 提交","12 open issues","最后推送 2025-04-18；无 Release"],
+ position:"MIT lamm-mit 实验室（SciAgents 相关研究衍生）的轻量工具：把 PDF 变成 NPR 风格双人播客、讲座或摘要音频。价值不在架构复杂，而在<strong>「草稿可反复编辑、可给具体修改意见」再合成</strong>的人机协同音频工作流，并提供 Colab 与 Hugging Face Space 即开即用体验。",
+ features:[
+  "<strong>多 PDF + 多模板</strong>：一次上传多个 PDF，选择 podcast / lecture / summary 等指令模板并可自定义提示词、文本模型、音频模型与说话人音色。",
+  "<strong>讲稿迭代编辑</strong>：生成草稿后可直接编辑文本，或给出局部/整体修改意见让模型改稿，再审稿合成音频。",
+  "<strong>多语言与自定义端点</strong>：支持多语言输出；Custom API Base 可指向任意 OpenAI 兼容端点（如 LiteLLM 或本地中继）。"
+ ],
+ arch:[
+  "单文件 Gradio 应用（app.py，约 60KB）+ Colab Notebook；核心依赖 pypdf（PDF 抽文本）、promptic（LLM 结构化编排）、OpenAI SDK（文本与 TTS）、tenacity（重试）、loguru（日志）。",
+  "模板定义包含 intro / text_instructions / scratch_pad / prelude 等多段提示，引导模型先提炼要点与类比、再写对话。",
+  "使用 concurrent.futures 线程池逐句调用 TTS 再拼接成 MP3；必须提供 OPENAI_API_KEY。"
+ ],
+ insight:[
+  "<strong>「先审稿、后合成」</strong>：音频一旦生成就难以修改，把可编辑讲稿放在合成之前，是成本与准确性双重友好的设计。",
+  "<strong>按认知负荷选模板</strong>：忠实朗读 / 讲座 / 双人播客 / 摘要对应不同复习目的，可由学生或老师按阶段选择。",
+  "<strong>逐句并发合成</strong>：用线程池降低长文档音频等待时间，适合做成后台任务队列。"
+ ],
+ pro:"代码短小易读、上手快、模板可定制、Colab 与 Space 免安装体验，Apache-2.0，适合快速验证「材料转音频」的产品假设。",
+ con:"<strong>单人维护且基本停更</strong>：依赖未锁版本，issue 中安装报错与功能请求长期静置，模型清单含 OpenAI 已弃用的带日期快照版；必须 API Key 且原文与讲稿外发第三方（隐私风险）；无字幕/播放进度/ Quiz 联动；不含任何教学闭环。",
+ activity:"1 位贡献者、近 90 天 0 提交、最后推送 2025-04-18、12 open issues 未处理，属于<strong>低可维护性实验原型</strong>。仅建议借鉴工作流，不建议进入生产依赖。",
+ scenes:"自学者的通勤听课原型、教师把讲义快速转成音频试作、播客式复习材料的快速验证。",
+ selfVal:"★★★☆☆ 借「可编辑讲稿 + 模板化生成」思路很有价值；若要长期使用，建议用 Open Notebook / SurfSense 的本地 TTS 管线替代其后端。",
+ k12Val:"★★☆☆☆ 必须 API Key 且 PDF 原文外发 OpenAI，未成年人资料合规风险高；K12 应采用本地化音频方案（如 SurfSense Kokoro-82M 或 Open Notebook 接本地模型），只借鉴先审后播流程。"
+},
+{
+ no:"10", name:"AnkiAIUtils", repo:"thiswillbeyourgithub/AnkiAIUtils", url:"https://github.com/thiswillbeyourgithub/AnkiAIUtils",
+ tagline:"为 Anki 难记卡片定向生成解释、个人锚点口诀与记忆图像的 CLI 工具集",
+ stars:"901", imgStars:"895", license:"AGPL-3.0", lang:"Python",
+ health:"cold", healthText:"低活跃", role:"错题定向补救 + 个性化记忆术",
+ metrics:["901 ★（原图 895，+0.7%）","35 forks","4 贡献者","近 90 天 0 提交","5 open issues","最后推送 2026-06-01；无 Release"],
+ position:"作者医学院求学期间打磨的 Anki 增强脚本集，核心理念是「每张答错的卡片，都应自动获得解释、口诀与图像，且沿用你自己的记忆体系」。它把间隔重复软件从「被动复习」推进到「针对薄弱卡片自动补construct 学习支架」。",
+ features:[
+  "<strong>Explainer</strong>：针对答错卡片生成分步解释、关键关系、类比与例子，补齐知识缺口。",
+  "<strong>Mnemonics Creator / Helper</strong>：一张卡生成多个口诀候选，支持 Major System（数字—辅音编码）与<strong>个人记忆锚点库</strong>；Helper 先用语义相似度检索已有口诀供 vim 风格挑选，再决定是否新生成。",
+  "<strong>Illustrator</strong>：DALL-E 2/3 与 Stable Diffusion 生成视觉记忆图，并输出「锚点 → 语音编码 → 逐步拆解 → 场景描述」的完整推理文本与历史记录。",
+  "<strong>Reformulator</strong>：改写卡片措辞、使其自包含，严格保留 cloze 删除标记与媒体，可批量把多年积累的旧卡统一成新格式。",
+  "<strong>自动化与兼容</strong>：语义相似从示例数据集动态选择 few-shot；可用 cron 定时增强「昨天答错的卡」；原地修改 Anki notes，兼容全平台 Anki 客户端，详细日志支持追踪与回滚。"
+ ],
+ arch:[
+  "独立 Python 脚本集合：explainer.py / mnemonics_creator.py / mnemonics_helper.py / illustrator.py / reformulator.py / anchors_to_anki.py；公共层 utils/（anki.py、datasets.py、llm.py、cloze_utils.py、logger.py）。",
+  "通过 LiteLLM 屏蔽模型供应商差异；语义相似检索从示例数据集动态匹配最相关 few-shot 示例；结构化输出约束降低幻觉。",
+  "无 GUI、未封装为 Anki Add-on；作者自述发布仓促、代码存在重复、文档可能不精确，并公开呼吁社区帮忙打包成插件。"
+ ],
+ insight:[
+  "<strong>错题触发 → 定向补救</strong>：不是给所有内容无差别加料，而是只对「答错卡片」投入生成成本，投入产出比最高。",
+  "<strong>个人记忆锚点一致性</strong>：复用学习者自己的记忆锚点库，避免每张卡换一套互不相关的联想（这是记忆术能否长期生效的关键）。",
+  "<strong>先检索再生成</strong>：先用语义相似找已有口诀/示例，减少重复与凭空编造；配合 few-shot + 结构化输出 + 不引入原文外新事实的防幻觉策略。",
+  "<strong>卡片改写保真</strong>：改良表述时严格保留 cloze 标记与媒体，保证既有复习数据结构不损坏。"
+ ],
+ pro:"对「难记内容」的机制设计非常具体可落地，错题定向、个人锚点、Major System、视觉记忆术与卡片改写组合独特；模型无关，贴近真实 Anki 工作流。",
+ con:"AGPL-3.0 限制商业化；CLI 形态无 GUI/插件；作者自述发布仓促且代码重复；近一年基本停更（4 贡献者、最后推送 2026-06-01）；无评测集；其医学解释在 Anki 论坛被执业医生质疑存在简化失真与幻觉风险，K12 或医学等高准确性场景必须人工复核。",
+ activity:"901 星、35 forks、4 贡献者、近 90 天 0 提交，属于<strong>低维护、个人作品型</strong>项目；机制参考价值大于代码复用价值。",
+ scenes:"自学者医学、法律、语言等高记忆负荷备考；K12 理科公式、文科常识与英语词汇的个性化记忆卡片增强（需教师/教材答案审核）。",
+ selfVal:"★★★★☆ 「错题 → 解释/口诀/图像」的补救闭环值得直接做进产品；个人记忆锚点库是差异化亮点。",
+ k12Val:"★★★☆☆ 机制适合知识点记忆巩固，但 AI 解释与口诀的准确性必须有教材答案键或教师审核兜底；同时注意 AGPL-3.0 的传染性约束，建议自研实现。"
+}
+];
+
+const OVIEW = [
+ ["01","DeepTutor","HKUDS/DeepTutor","70.1k / 65.1k","Apache-2.0","Python + Next.js","hot","极高活跃","统一工作区 + 可审计记忆底座"],
+ ["02","OpenMAIC","THU-MAIC/OpenMAIC","49.8k / 45.5k","MIT","TypeScript","hot","极高活跃","互动课堂 + PBL + 生成式交互"],
+ ["03","Open Notebook","lfnovo/open-notebook","43.5k / 42.4k","MIT","TS + Python","hot","高活跃","资料库 + 多说话人播客"],
+ ["04","book-to-skill","virgiliojr94/book-to-skill","41.4k / 39.5k","MIT","Python","hot","高活跃","教材编译与上下文成本控制"],
+ ["05","STORM / Co-STORM","stanford-oval/storm","32.1k / 32.0k","MIT","Python","cold","明显停更","探究式提问与共研机制"],
+ ["06","SurfSense","MODSetter/SurfSense","17.7k / 17.3k","Apache-2.0","Python + TS","mid","中高活跃","离线隐私底座 + 材料加工"],
+ ["07","Socratic Tutor","janestreet/agent_skills","22.8k* / 14.0k*","MIT","Markdown","mid","冻结参考件","苏格拉底教学状态机"],
+ ["08","Read Frog 陪读蛙","mengxi-ream/read-frog","10.8k / 10.6k","GPL-3.0+","TypeScript","hot","极高活跃","无感采集 + FSRS 记忆"],
+ ["09","PDF2Audio","lamm-mit/PDF2Audio","1.4k / 1.4k","Apache-2.0","Python","cold","基本停更","先审讲稿后播音频原型"],
+ ["10","AnkiAIUtils","thiswillbeyourgithub/AnkiAIUtils","901 / 895","AGPL-3.0","Python","cold","低活跃","错题补救 + 个性化记忆术"]
+];
+
+const REFS = P.map(p => `<li><a href="${p.url}" target="_blank" rel="noopener">${p.name}</a> — <code>${p.repo}</code>（README、SKILL.md、仓库源码与 2026-12-31 GitHub API 元数据）</li>`).join("") +
+ `<li>STORM / Co-STORM 论文：Shao et al., NAACL 2024（arXiv:2402.14207）；Jiang et al., EMNLP 2024（arXiv:2408.15232）</li>
+ <li>DeepTutor 设计与架构预印本：arXiv:2604.26962；官方文档 deeptutor.info</li>
+ <li>OpenMAIC：JCST 2026 论文与官方用户指南；THU-MAIC 组织仓库</li>
+ <li>Anki Forums 关于 AnkiAIUtils Explainer 的临床准确性讨论（2024-12）</li>`;
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function list(items){return "<ul class=\"clean\">"+items.map(x=>"<li>"+x+"</li>").join("")+"</ul>"}
+
+document.getElementById("overview-rows").innerHTML = OVIEW.map(r=>`<tr>
+<td style="font-family:var(--mono);color:var(--accent)">${r[0]}</td>
+<td><strong>${esc(r[1])}</strong><span class="repo">${esc(r[2])}</span></td>
+<td><strong>${esc(r[3])}</strong></td>
+<td>${esc(r[4])}</td>
+<td>${esc(r[5])}</td>
+<td><span class="tag ${r[6]}">${esc(r[7])}</span></td>
+<td>${esc(r[8])}</td></tr>`).join("");
+
+const maxStars = 70800;
+document.getElementById("stars-chart").innerHTML = P.map(p=>{
+ const n = parseInt(p.stars.replace(/[^0-9]/g,"")) * (p.stars.includes("k")?1000:1);
+ const w = Math.max(2, Math.round(n/maxStars*100));
+ return `<div class="bar-row"><div class="name">${esc(p.name)}</div><div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div><div class="val">${esc(p.stars)}</div></div>`;
+}).join("");
+
+document.getElementById("dossiers").innerHTML = P.map(p=>`
+<article class="dossier" id="p-${p.no}" data-search="${esc((p.name+" "+p.repo+" "+p.tagline+" "+p.role+" "+p.insight.join(" ")+" "+p.features.join(" ")+" "+p.position).replace(/<[^>]+>/g,""))}">
+ <div class="d-head">
+  <div class="top"><span class="no">${p.no}</span><h3>${esc(p.name)}</h3><a class="repo-link" href="${p.url}" target="_blank" rel="noopener">${esc(p.repo)} ↗</a></div>
+  <p class="tagline">${esc(p.tagline)}</p>
+  <div class="badges">
+   <span class="badge"><b>${esc(p.stars)}</b> ★</span>
+   <span class="badge">${esc(p.license)}</span>
+   <span class="badge">${esc(p.lang)}</span>
+   <span class="badge tag ${p.health}">${esc(p.healthText)}</span>
+   <span class="badge">角色：${esc(p.role)}</span>
+  </div>
+ </div>
+ <div class="d-body">
+  <div class="field"><h4>项目定位</h4><p>${p.position}</p></div>
+  <div class="field"><h4>核心功能</h4>${list(p.features)}</div>
+  <div class="field"><h4>技术架构与关键实现</h4>${list(p.arch)}</div>
+  <div class="field insight"><h4>适合借鉴的学习机制 / 交互设计</h4>${list(p.insight)}</div>
+  <div class="field"><h4>优势与局限</h4><div class="two">
+   <div class="box pro"><h5>优势</h5><p>${p.pro}</p></div>
+   <div class="box con"><h5>局限</h5><p>${p.con}</p></div>
+  </div></div>
+  <div class="field"><h4>社区活跃度与可维护性</h4>
+   <div class="metrics">${p.metrics.map(m=>`<span class="metric">${esc(m)}</span>`).join("")}</div>
+   <p>${p.activity}</p>
+  </div>
+  <div class="field"><h4>适用场景</h4><p>${p.scenes}</p></div>
+  <div class="field"><h4>对自学者与 K12 学习智能体的可复用价值</h4><div class="reuse">
+   <div class="reuse-card"><div class="who"><span>自学者</span><span class="score">${p.selfVal.slice(0,5)}</span></div><p>${p.selfVal.slice(6)}</p></div>
+   <div class="reuse-card"><div class="who"><span>K12 学习智能体</span><span class="score">${p.k12Val.slice(0,5)}</span></div><p>${p.k12Val.slice(6)}</p></div>
+  </div></div>
+ </div>
+</article>`).join("");
+
+document.getElementById("toc-projects").innerHTML = P.map(p=>`<a href="#p-${p.no}"><span class="num">${p.no}</span>${esc(p.name)}</a>`).join("");
+document.getElementById("refs-list").innerHTML = REFS;
+
+// Search filter
+const q = document.getElementById("search");
+q.addEventListener("input",()=>{
+ const v = q.value.trim().toLowerCase();
+ let shown = 0;
+ document.querySelectorAll(".dossier").forEach(el=>{
+  const hit = !v || el.dataset.search.toLowerCase().includes(v);
+  el.classList.toggle("hidden",!hit);
+  if(hit) shown++;
+ });
+ document.getElementById("empty").style.display = shown ? "none" : "block";
+});
+
+// Theme toggle
+const themeBtn = document.getElementById("theme");
+themeBtn.addEventListener("click",()=>{
+ const dark = document.documentElement.getAttribute("data-theme") === "dark";
+ document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+ themeBtn.textContent = dark ? "深色模式" : "浅色模式";
+ try{localStorage.setItem("ai-edu-theme",dark?"light":"dark")}catch(e){}
+});
+try{if(localStorage.getItem("ai-edu-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");themeBtn.textContent="浅色模式"}}catch(e){}
+
+// Active TOC highlight
+const links = Array.from(document.querySelectorAll(".side nav a"));
+const targets = links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const io = new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting){
+  const id = "#"+e.target.id;
+  links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")===id));
+ }});
+},{rootMargin:"-18% 0px -72% 0px"});
+targets.forEach(t=>io.observe(t));
+</script>
+</body>
+</html>
